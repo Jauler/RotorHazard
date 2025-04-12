@@ -21,12 +21,14 @@ class SeedMethod(Enum):
     INPUT = 0
     HEAT_INDEX = 1
     CLASS_INDEX = 2
+    PILOT_ID = 3
 
 @dataclass
 class HeatPlanSlot():
     method: SeedMethod
     seed_rank: int
     seed_index: int = None
+    pilot_id: int = None
 
 @dataclass
 class HeatPlan():
@@ -125,7 +127,10 @@ class HeatGeneratorManager():
                         'slot_id': heat_slot.id,
                         'seed_rank': seed_slot.seed_rank,
                         }
-                    if seed_slot.method == SeedMethod.INPUT:
+                    if seed_slot.method == SeedMethod.PILOT_ID:
+                        data['method'] = ProgramMethod.ASSIGN
+                        data['pilot'] = seed_slot.pilot_id
+                    elif seed_slot.method == SeedMethod.INPUT:
                         if input_class:
                             win_condition = None
                             race_class = self._racecontext.rhdata.get_raceClass(input_class)
