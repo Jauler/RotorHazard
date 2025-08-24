@@ -1,0 +1,13 @@
+{
+    "name": "Class Rank: Per-Heat points with qualifier as tie-breaker",
+    "author": "Jauler",
+    "author_uri": "https://github.com/Jauler",
+    "description": "Ranking used in SemiFinals for Weekly Thursday Races",
+    "info_uri": "https://results.jauler.eu",
+    "license": "MIT",
+    "license_uri": "",
+    "version": "1.0.0",
+    "required_rhapi_version": "1.0",
+    "update_uri": null,
+    "text_domain": null
+}
